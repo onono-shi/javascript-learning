@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>localStorage</title>
+</head>
+<body>
+    <h1>localStorage</h1>
+
+    <p>好きなゲーム：<span id="gameName"></span></p>
+
+    <input type="text" id="favoriteGameInput" placeholder="ゲーム名を入力">
+    <button id="saveBtn">保存する</button>
+    <button id="deleteBtn">削除する</button>
+
+    
+    <h1>お気に入りゲーム</h1>
+    <form action="" id="addGameForm">
+        <input type="text" id="gameInput" placeholder="ゲーム名を入力">
+        <input type="text" id="genreInput" placeholder="ジャンルを入力">
+        <button type="submit" id="addBtn">追加</button>
+    </form>
+
+    <form id="genreSearchForm" action="">
+        <input type="text" id="genreSearchInput" placeholder="ジャンルを入力">
+        <button id="genreSearchBtn">検索</button>
+    </form>
+
+    <ul id="gameList"></ul>
+
+    <script src="localStorage.js"></script>
+
+    <h1>ユーザー情報</h1>
+
+    <div id="userInfo">
+        ここにデータを表示
+    </div>
+</body>
+</html>
