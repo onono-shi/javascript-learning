@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>ユーザー登録フォーム</title>
+</head>
+<body>
+    
+    <h1>ユーザー登録</h1>
+
+    <form action="" id="registerForm" novalidate>
+        
+        <div>
+            <label for="name">名前</label>
+            <input type="text" id="name">
+            <p id="nameError"></p>
+        </div>
+
+        <div>
+            <label for="email">メールアドレス</label>
+            <input type="email" id="email">
+            <p id="emailError"></p>
+        </div>
+
+        <div>
+            <label for="password">パスワード</label>
+            <input type="password" id="password">
+            <p id="passwordError"></p>
+        </div>
+
+        <div>
+            <label for="age">年齢</label>
+            <input type="number" id="age">
+            <p id="ageError"></p>
+        </div>
+
+        <div>
+            <label for="phone">電話番号</label>
+            <input type="number" id="phone">
+            <p id="phoneError"></p>
+        </div>
+
+        <div>
+            <label for="postalCode">郵便番号</label>
+            <input type="text" id="postalCode">
+            <p id="postalCodeError"></p>
+        </div>
+        <button type="submit">登録する</button>
+    </form>
+
+    <p id="result"></p>
+
+    <script src="script.js"></script>
+</body>
+</html>

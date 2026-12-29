@@ -1,7 +1,7 @@
     const reloadBtn = document.getElementById("reloadBtn");
     const retryBtn = document.getElementById("retryBtn");
     const searchInput = document.getElementById("searchInput");
-    const searchBtn = document.getElementById("searchBtn");
+  
     const resultCount = document.getElementById("resultCount");
     const toggleEmailBtn = document.getElementById("toggleEmailBtn");
 

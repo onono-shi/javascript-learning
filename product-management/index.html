@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品管理ツール</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>商品管理ツール</h1>
+    <section>
+        <h2>商品追加</h2>
+
+            <input type="text" id="productName" placeholder="商品名">
+            <input type="number" id="productPrice" placeholder="価格">
+            <button id="addButton">追加</button>
+    </section>
+    <section>
+        <h2>商品検索</h2>
+
+            <input type="text" id="searchInput" placeholder="商品名で検索">
+            <button id="searchButton">検索</button>
+            <button id="priceFilterButton">10,000円以上の商品</button>
+            <button id="showAllButton">全商品表示</button>
+    </section>
+    <section>
+        <h2>商品編集</h2>
+
+        <input type="number" id="editProductId" placeholder="編集するID">
+
+        <input type="number" id="editProductPrice" placeholder="新しい価格">
+
+        <button id="editButton">価格を変更</button>
+    </section>
+    <section>
+        <h2>商品一覧</h2>
+
+        <ul id="productList">
+
+        </ul>
+        <button id="exportButton">CSV出力</button>
+    </section>
+
+    <p id="totalPrice">合計金額：0円</p>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -59,27 +59,24 @@ function searchProducts(products) {
         "検索条件:指定なし"
     }
 
-    if (sortHigh) {
-        result.sort((a, b) => {
-            if (a.price === null && b.price === null) return 0;
-            if (a.price === null) return 1;
-            if (b.price === null) return -1;
-
-            return calculateDiscount(b.price) - calculateDiscount(a.price);
-        });
-    } else {
-        result.sort((a, b) => {
-            if(a.price === null) return 1;
-            if(b.price === null) return -1;
-        
-            return calculateDiscount(a.price) - calculateDiscount(b.price);
-        });
-    }
+    result = sortProducts(result);
 
         return {
             result: result,
             searchCondition: searchCondition
         };
+}
+
+function sortProducts(products) {
+    if(sortHigh) {
+        return[...products].sort((a, b) => {
+            return b.price - a.price;
+        });
+    } else {
+        return [...products].sort((a, b) => {
+            return a.price - b.price;
+        });
+    }
 }
 
 function displayProducts(searchResult) {
@@ -100,7 +97,9 @@ function displayProducts(searchResult) {
             return total + product.price;
     }, 0);
 
-    const discountedTotal = searchResult.result.reduce((total, product) => {
+    const discountedTotal = searchResult.result.filter(product =>
+        product.price !== null)
+        .reduce((total, product) => {
             return total + calculateDiscount(product.price);
     }, 0);
 
@@ -241,6 +240,11 @@ function calculateDiscountAmount(price) {
 }
 
 function calculateDiscountRate(price) {
+
+    if(price <= 0) {
+        return 0;
+    }
+
     const discountedPrice = calculateDiscount(price);
 
     const discountAmount = price - discountedPrice;
@@ -250,7 +254,8 @@ function calculateDiscountRate(price) {
 
 console.log(calculateDiscountRate(6000));
 
-const discountedProducts2 = products.filter (product => 
+const discountedProducts2 = products.filter (product =>
+    product.price !== null &&
     calculateDiscountRate(product.price) >= 30
 );
 
